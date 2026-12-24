@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An orthogonal polygon whose only optimal guard set is irrational"
+  description: >-
+    Lean 4 and Mathlib proof about one explicit polygon in the art gallery problem. The polygon is
+    simple, has 50 corners with rational coordinates, and all its edges are horizontal or vertical.
+    A guard set is a finite set of points of the closed region such that every point of the region
+    is joined to one of them by a segment inside the region. Every guard set of this polygon has at
+    least three guards, and exactly one guard set has three. Its guards are
+    (-45/2, -2 + (4/5) sqrt 5), (17/4 - (11/4) sqrt 5, -19/4 + 3 sqrt 5) and
+    (43/2, 11/4 - (3/5) sqrt 5), and none of them is a rational point. So three guards at rational
+    points are not enough, although three guards are. That polygons can require irrational guards was
+    shown in 2017 by Abrahamsen, Adamaszek and Miltzow, for polygons with slanted edges and three
+    guards, and for orthogonal polygons with nine guards. Meijer and Miltzow showed it for polygons
+    with slanted edges and two guards. We are not aware of an earlier orthogonal
+    polygon with this property and fewer than nine guards. The lower bound comes from narrow slots,
+    which fix where three guards can stand up to four unknown coordinates. The uniqueness comes from
+    five pockets, each of which two guards share: each pocket gives an inequality for the unknown
+    coordinates, and the five inequalities have only one solution. That the three guards see the whole
+    region is checked on a list of 33 triangles and trapezoids, in exact arithmetic. The paper also
+    shows that four guards at rational points are enough; this part is not in Lean.
+  authors:
+    - "Nicholas Amirsoleimani"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Nicholas Amirsoleimani"
+
+classification:
+  arxiv: [cs.CG]
+  msc2020: [68U05, 52C99]
+
+sources:
+  - title: "An orthogonal polygon whose only optimal guard set is irrational"
+    authors:
+      - "Nicholas Amirsoleimani"
+    type: paper
+    location: "paper/main.pdf in this repository (11 pages, 23 December 2026), Theorem 1.1, parts (a) and (b)"
+    relationship: formalizes
+    note: >-
+      Parts (a) and (b) of Theorem 1.1 are proved here. Part (c), that four guards at rational points
+      are enough, is not (see status). The formal proof differs in two places from the paper (see
+      fidelity and Section 9 of the paper), so Lean verifies parts (a) and (b), not every sentence of
+      the paper. The paper is a preprint, and no human expert has checked it yet.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Irrational guards are sometimes needed"
+    authors:
+      - "Mikkel Abrahamsen"
+      - "Anna Adamaszek"
+      - "Tillmann Miltzow"
+    type: paper
+    id: "doi:10.4230/LIPIcs.SoCG.2017.3"
+    location: "33rd International Symposium on Computational Geometry (SoCG 2017), LIPIcs 77, 3:1-3:15; full version arXiv:1701.05475"
+    relationship: background
+    note: >-
+      Shows that polygons with rational corners can require irrational guards: a monotone polygon with
+      slanted edges that three guards can see, but only at irrational positions, while guards at
+      rational points have to be four (Theorem 1), and an orthogonal polygon with nine guards that
+      needs ten if they are rational (Theorem 3). The method, guards that share pockets and are tied
+      to each other by them, is theirs. The polygon proved here is another one: it is orthogonal and
+      has three guards.
+  - title: "Sometimes two irrational guards are needed"
+    authors:
+      - "Lucas Meijer"
+      - "Tillmann Miltzow"
+    type: paper
+    id: "doi:10.46298/dmtcs.11563"
+    location: "Discrete Mathematics & Theoretical Computer Science 28:2, 2026, Paper No. 10; arXiv:2212.01211"
+    relationship: background
+    note: >-
+      A polygon that two guards can see, but only at irrational positions. Its edges are not all
+      horizontal or vertical. Nothing of it is used here.
+  - title: "The orthogonal art gallery problem is ∃ℝ-complete, in Lean 4"
+    authors:
+      - "Robert D. Barish"
+    type: other
+    id: "https://github.com/RBarish-UTokyo/OrthogonalArtGalleryProblem-ExistsR-Lean4"
+    location: "GitHub repository, 2026: ArtGallery/Spec.lean (section Polygons) and ArtGallery/Orthogonal/Spec.lean (Polygon.Orthogonal)"
+    relationship: background
+    note: >-
+      Source of the definitions of polygon, simple, region, visibility, guard set and orthogonal. They
+      are copied word for word into AGP50/Spec.lean and Challenge.lean under the Apache License 2.0;
+      the license text is in LICENSE-ArtGallery-Spec. No theorem and no proof of that repository is
+      used here.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-01-000004&version=1"
+    relationship: adapts
+    note: >-
+      Robert D. Barish: the art gallery problem for orthogonal polygons is ∃ℝ-complete. The
+      definitions used here are copied from this project (see sources). Its theorem answers a different
+      question, and nothing of its proof is used here.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-27-000025&version=1"
+    relationship: independent
+    note: >-
+      Robert D. Barish: the art gallery problem for general polygons is ∃ℝ-complete. The project also
+      contains the theorem irrational_guards_needed: a simple monotone polygon with integer corners and
+      slanted edges for which three guards are enough, but four are needed at rational points. This is
+      the result of Abrahamsen, Adamaszek and Miltzow for general polygons. The definitions of polygon,
+      region and guard set are the same as here; no theorem and no proof of it is used here. A third
+      entry by the same author, PALOMAR-2026-11-09-000004, is about orthogonal polygons with guards
+      that stand on the boundary.
+  - id: "https://github.com/google-deepmind/formal-papers-2022/tree/main/arxiv/2212.01211"
+    relationship: independent
+    note: >-
+      A formalization of the paper by Meijer and Miltzow, in a collection by Google DeepMind (seen on
+      21 December 2026): a polygon with 26 corners and slanted edges and its only pair of optimal
+      guards, which are irrational. Nothing of it is used here.
+
+status:
+  scope: >-
+    Proved in full, for the polygon with the 50 listed corners: it is simple, its edges are horizontal
+    or vertical, its corners are rational points and true corners (P_polygon); the three listed points
+    form a guard set (P_covered); every finite guard set has at least three guards (P_not_two); a
+    finite guard set with at most three guards consists of these three points (P_unique); none of its
+    guards is a rational point (P_no_rational). Not formalized: Theorem 1.1(c) of the paper, that the
+    four rational points (-45/2, -1/5), (-2, 2), (-9/5, 2) and (43/2, 7/5) form a guard set. So Lean
+    proves that three guards at rational points are not enough, but not that four are enough. Also not
+    formalized: the remarks in Section 8 of the paper; Lemma 3.1(c), which the paper uses only in
+    Section 4; and Proposition 4.1, Lemma 5.1 and Lemma 7.1 in the form in which the paper states and
+    proves them (see fidelity). Not claimed: that 50 is the smallest number of corners
+    of such a polygon, or anything about orthogonal polygons that two guards can see.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: P_polygon
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: P_covered
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: P_not_two
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: P_unique
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: P_no_rational
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents with access to the Lean compiler, Mathlib and a shell wrote the files in the folder
+        AGP50 on 21 December 2026, from a written proof and under the author's direction. The same
+        system wrote Challenge.lean, Solution.lean and a draft of this file on 23 December 2026.
+      cost:
+        wall_time: "about half an hour for the folder AGP50"
+        spend_usd: "subscription-based"
+        hardware: "two laptops"
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 was used in the search for the polygon on 21 December 2026, and Claude Opus 5.6
+        for its proof and for the programs that check the numbers of the paper in exact arithmetic. The
+        formal proof does not depend on these programs.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "two laptops"
+  notes: >-
+    The author started and directed the work and takes responsibility for it. Claude, a language
+    model by Anthropic, was used throughout: in the search for the polygon and the proof, for the
+    programs and the formal proof, and in writing the text of the paper. The proof uses no
+    native_decide and no axioms beyond the three standard ones.
+
+fidelity:
+  divergences: >-
+    (1) The region of the polygon is defined as the boundary together with all points that lie in a
+    bounded component of its complement. The paper describes it as a union of 13 rectangles.
+    AGP50/RegionEq.lean proves that the region is a union of 15 explicit rectangles (filled_eq). That
+    the list of 50 corners in AGP50/Defs.lean is the boundary of the 13 rectangles of the paper was
+    tested with a program and is not a theorem in Lean. (2) Guard sets are finite sets of points, and
+    they are contained in the region by definition. (3) P_unique speaks about guard sets with at most
+    three guards, the paper about guard sets with exactly three. As no guard set has fewer, this is the
+    same. (4) The definitions of polygon, region, visibility and guard set were written by Robert D.
+    Barish for another project. The list of corners, the three guards and the definition of a true
+    corner (TrueCorners) were written for this one. (5) The proof follows the paper with two exceptions.
+    Instead of Lemma 7.1, it uses three instances of the inequality behind it, with explicit numbers
+    (AGP50/Identities.lean and AGP50/Core.lean). Instead of the argument of Section 4, it checks a list
+    of 33 triangles and trapezoids, each of which is seen by one guard (AGP50/CoverData.lean). Some
+    rough bounds on the way are other ones than in the paper: Lemma 5.1 is proved only for the six
+    corners that are needed, with other numbers (AGP50/Witness.lean), and the upper bounds for s, y and
+    e in Proposition 6.1 are slightly weaker (AGP50/Unique.lean). (6) The
+    pockets K_1, K_2, K_3, K_4, K_5 of the paper are called T1, T0, LB, RT, RB in the Lean files.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.6 (three separate sessions that had not written the files)"
+  notes: >-
+    No human expert has reviewed the formal proof, its statements or the paper. A separate AI session
+    compared the definitions in the folder AGP50 with those in the two files of Robert D. Barish, word
+    for word, and the five statements with Section 9 of the paper, and compared the 50 corners with the
+    boundary of the rectangles of the paper by a program of its own. It had no access to Lean. Another
+    one compared the statements with the revised text of the paper, also without access to Lean. A third
+    one, without access to Lean either, compared Challenge.lean and Solution.lean with the folder AGP50
+    by a program (the definitions and the statements are the same text), and this file with the paper
+    and the Lean files. The Lean files as
+    they are here were built from the sources and replayed with leanchecker on 23 December 2026, on a Mac
+    and on Linux; on Linux, lake comparator accepted the five theorems with three kernels (con-ron,
+    nanoda, and Lean's own).
+
+alignment:
+  namespace: "AGP50"
+  statements:
+    - source: "Paper, Section 2: the polygon"
+      lean: "P_polygon"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem. Simple, orthogonal, 50 corners, each a true corner and a rational point."
+    - source: "Paper, Theorem 1.1(b), first half, and Proposition 4.1: L, M, R form a guard set"
+      lean: "P_covered"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem. Proved by a list of triangles and trapezoids instead of the argument of Section 4."
+    - source: "Paper, Theorem 1.1(a)"
+      lean: "P_not_two"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem, for finite sets of guards."
+    - source: "Paper, Theorem 1.1(b)"
+      lean: "P_unique"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem. It says 'at most three guards' instead of 'exactly three', and it contains P_covered."
+    - source: "Paper, Theorem 1.1(b): the guards are not rational points"
+      lean: "P_no_rational"
+      module: "Solution"
+      status: "proved"
+      note: "A compared theorem. For each guard, not both coordinates are rational."
+    - source: "Paper, Section 2: the region as a union of rectangles"
+      lean: "AGP50.filled_eq"
+      module: "AGP50.RegionEq"
+      status: "proved"
+      note: "With 15 rectangles, chosen for the proof, instead of the 13 of the paper. Not among the compared theorems."
+    - source: "Paper, Lemma 3.1 (what a guard must satisfy to see into a pocket)"
+      lean: "AGP50.mouth, AGP50.share"
+      module: "AGP50.Mouth, AGP50.Unique"
+      status: "proved"
+      note: "Part (a) is mouth; part (b), for one guard on each side, is share. Part (c) is not formalized. Not among the compared theorems."
+    - source: "Paper, Proposition 5.2 (where the three guards stand)"
+      lean: "AGP50.three_guards, AGP50.three_le_card, AGP50.guard_places"
+      module: "AGP50.Witness"
+      status: "proved"
+      note: "Without the range for e, which is bounded in AGP50.Unique. Instead of Lemma 5.1, the file proves bounds for the six corners that are needed, with other numbers. Not among the compared theorems."
+    - source: "Paper, Proposition 6.1 and Section 7 (five inequalities with one solution)"
+      lean: "AGP50.cover_unique, AGP50.core, AGP50.core_values_irrational"
+      module: "AGP50.Unique, AGP50.Core"
+      status: "proved"
+      note: "cover_unique derives the five inequalities, with slightly weaker upper bounds for s, y and e than in the paper; core solves them. Not among the compared theorems."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The definitions in AGP50/Spec.lean are by Robert D. Barish.

@@ -1,0 +1,445 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1em
+
+% ------------------------------------------------------------ statements
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% ------------------------------------------------------------ macros
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sq}{\sqrt5}
+\newcommand{\gL}{g_L}
+\newcommand{\gM}{g_M}
+\newcommand{\gR}{g_R}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}}
+\newcommand{\repo}{\url{https://github.com/Nicholas-Amirsoleimani/irrational-guards-orthogonal}}
+% styles shared by all figures
+\definecolor{lightq}{gray}{0.90}
+\definecolor{darkq}{gray}{0.72}
+\tikzset{
+  wall/.style={line width=0.9pt,line cap=round,line join=round},
+  sight/.style={line width=0.5pt},
+  link/.style={line width=0.45pt,dash pattern=on 2.2pt off 1.6pt},
+  dim/.style={line width=0.35pt,black!60},
+  bc/.style={circle,fill=black,draw=black,line width=0.4pt,inner sep=0pt,minimum size=3.4pt},
+  wc/.style={circle,fill=white,draw=black,line width=0.5pt,inner sep=0pt,minimum size=3.4pt},
+  lab/.style={font=\footnotesize,inner sep=1.5pt},
+  slab/.style={font=\scriptsize,inner sep=1pt},
+}
+\begin{document}
+
+\title[An orthogonal polygon with a unique and irrational guard set]{An orthogonal polygon whose only optimal\\ guard set is irrational}
+\author{Nicholas Amirsoleimani}
+\address{Independent researcher}
+\email{namir@berkeley.edu}
+\date{23 December 2026}
+\subjclass[2020]{Primary 68U05; Secondary 52C99}
+\keywords{Art gallery problem, orthogonal polygon, rectilinear polygon, point guards, irrational coordinates}
+
+\begin{abstract}
+We give an explicit orthogonal polygon with $50$ vertices, all of them rational points, that can be guarded by three guards in exactly one way, where the guards may stand anywhere in the polygon.
+Each of the three guards then has an irrational coordinate, and all coordinates lie in $\QQ(\sq)$. Two guards are not enough. If the guards have to stand at rational points, then four are needed, and four are enough.
+Abrahamsen, Adamaszek, and Miltzow (2017) showed that irrational coordinates can be necessary, for general polygons with three guards and for orthogonal polygons with nine; Meijer and Miltzow (2026) showed this for general polygons with two guards.
+The proof given here is short and can be checked by hand. That the polygon has this guard set of three guards, no other one, and none with fewer guards has also been verified in the proof assistant Lean.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+In this paper, a polygon is simple, that is, it has no holes, and it includes its boundary. A \emph{guard} is a point $g$ of a polygon $P$. It \emph{sees} a point $z$ of $P$ if the segment $gz$ lies in $P$ (the
+segment may touch the boundary). A set of guards is a \emph{guard set} of $P$ if every point of $P$ is seen from one of them, and it is \emph{optimal} if no guard set of $P$ has fewer guards. The art gallery problem asks for
+the number of guards in an optimal guard set; see \cite{ORourke87}. Since guards may stand anywhere, not only at vertices, there are infinitely many positions to choose from.
+
+Call a point \emph{rational} if both of its coordinates are rational. If all vertices of $P$ are rational, is there always an optimal guard set of rational points? Fekete asked this question in 2010 (see \cite{AAM17}), and Abrahamsen, Adamaszek, and
+Miltzow \cite{AAM17} answered it: there is a polygon with an optimal guard set of three guards for which no three rational points are enough. A polygon is \emph{orthogonal} if all its edges are
+horizontal or vertical. For orthogonal polygons, the smallest number of guards in an example of this kind that we have found in the literature is nine~\cite{AAM17}. We give an example with three guards.
+
+\begin{theorem}\label{thm:main}
+Let $P$ be the polygon in Figure~\ref{fig:polygon}, defined in Section~\ref{sec:polygon}. It is an orthogonal polygon with $50$ vertices, all of them rational.
+\begin{enumerate}
+\item[(a)] Every guard set of $P$ has at least three guards.
+\item[(b)] The polygon $P$ has exactly one guard set with three guards, namely
+\[
+L=\bigl(-\tfrac{45}2,\,-2+\tfrac45\sq\bigr),\quad M=\bigl(\tfrac{17}4-\tfrac{11}4\sq,\,-\tfrac{19}4+3\sq\bigr),\quad R=\bigl(\tfrac{43}2,\,\tfrac{11}4-\tfrac35\sq\bigr).
+\]
+\item[(c)] The four rational points $(-\frac{45}2,-\frac15)$, $(-2,2)$, $(-\frac95,2)$, $(\frac{43}2,\frac75)$ form a guard set of $P$.
+\end{enumerate}
+\end{theorem}
+
+None of the points $L,M,R$ is rational, so four is the least number of rational guards. In particular, whoever admits only rational positions, for instance the points of a grid, however fine, may need $4/3$ times as many guards as
+necessary, even in an orthogonal polygon. For general polygons, this is known with the factor $4/3$, even for arbitrarily large numbers of guards \cite{AAM17}, and with the factor $3/2$ \cite{MM26}; for orthogonal polygons, the example in \cite{AAM17} gives $10/9$.
+If we multiply all coordinates by a common denominator, we get a polygon with integer vertices and the same properties. (The least common denominator is large; it has $22$ digits.)
+
+\input{figs/fig_polygon}
+
+\subsection{What was known}
+As is well known, a single guard can always be chosen rational: the points that see all of $P$ form a set, the kernel of $P$ \cite{LP79}, that is described by linear inequalities with rational coefficients. With two guards this fails. Meijer and Miltzow \cite{MM26} constructed
+a polygon with rational vertices whose only guard set with two guards is irrational. The polygon of \cite{AAM17} also has only one guard set with three guards; its coordinates lie in $\QQ(\sqrt2)$, and four rational guards are enough. Both polygons have
+slanted edges. (The polygon of \cite{AAM17} happens to have $50$ vertices, too.)
+
+For orthogonal polygons, Theorem~3 of \cite{AAM17} states that there is an orthogonal polygon with integer vertices that can be guarded by nine guards, while ten are needed if they have to be rational. It is derived from the polygon with three
+guards. Six of its pockets with slanted edges are replaced by orthogonal pockets, each with a guard of its own. The polygon is given by a figure and a description of the construction, without coordinates.
+
+Several results concern the complexity of the problem. Abrahamsen, Adamaszek, and Miltzow \cite{AAM22} proved that it is $\exists\RR$-complete to decide whether a given number of guards is enough. They also proved that for every real algebraic number
+$\alpha$ there is a polygon with rational vertices such that every optimal guard set contains a guard with abscissa~$\alpha$. Stade \cite{Stade25} proved hardness for the variant in which only the boundary has to be seen. He remarked that his construction
+might be adapted to orthogonal polygons. Barish \cite{Barish26} derived such a construction from it and published a formal proof in Lean that the problem is $\exists\RR$-complete for orthogonal polygons as well. These polygons are built from equations by means of many gadgets and need many guards. We have not found a statement on
+irrational guards in an explicit small orthogonal polygon there.
+
+Formal proofs in Lean also exist for the results on polygons with slanted edges. Barish's earlier project on general polygons \cite{BarishGen26} contains a polygon with integer vertices that three guards can see, while four are needed if they have to be rational. A collection published by Google DeepMind \cite{FormalPapers2212} contains a formalization of \cite{MM26}.
+
+\subsection{What is new}
+We are not aware of an orthogonal polygon in the literature that has fewer than nine guards in an optimal guard set and requires irrational ones. The example given here has three, and it is given by coordinates.
+
+The method is that of \cite{AAM17}. Two guards share the task of seeing the back wall of a pocket, so that a bound for one of them depends on the position of the other, and the pockets are computed from the guards, not vice versa. We make two changes.
+In \cite{AAM17}, the back walls are slanted, and the middle guard is held on a slanted line by two triangular pockets. In an orthogonal polygon, guards can be forced in this way only onto horizontal and vertical lines, since a guard on a slanted line does not see all of a rectangular pocket at its end (see the proof of Theorem~3 in \cite{AAM17}, where such pockets force guards onto vertical lines, as our slots do).
+A horizontal or vertical line through a rational point does not contain $M$, since both coordinates of $M$ are irrational. So our middle guard can move in both directions, and five pockets, not four, hold it in its place. That a point is the only common point of three half-planes is also used to place a guard in the proof of the ``Picasso theorem'' in \cite{AAM22}.
+
+\subsection{The idea of the proof}
+Five narrow slots $S_1,\dots,S_5$ (Figure~\ref{fig:polygon}) ensure that two guards are not enough, and that three guards stand on the line $x=-\frac{45}2$, in the strip $-\frac{11}5\le x\le-\frac85$, and on the line $x=\frac{43}2$, one in each place. Write
+$(-\frac{45}2,s)$, $(x,y)$, $(\frac{43}2,e)$ for them. In each of the five pockets $K_1,\dots,K_5$, the guard on the left can see only a right part of the back wall, and the guard on the right only a left part. The two parts have to meet. This gives five inequalities for the four numbers $s,x,y,e$.
+The three inequalities from $K_1,K_2,K_3$ involve $s$, $x$, and $y$; if the left guard goes up, it sees more in $K_3$ and less in $K_1$ and $K_2$. As $s$ varies, the inequalities of $K_1$ and $K_3$ bound the position of the middle guard by a curve, those of $K_2$ and
+$K_3$ by another curve, and $K_4$ and $K_5$ bound it from the other side by a third one (Figure~\ref{fig:local}, right). The three curves meet at $M$, and there each of them stays on one side of its tangent. The three half-planes bounded by the tangents have only $M$ in common.
+
+%=====================================================================
+\section{The polygon}\label{sec:polygon}
+
+The \emph{hall} is the union of the three rectangles
+\begin{gather*}
+Q_1=[-24.5,-4.5]\times[-5.4,11.5],\qquad Q_2=[-24.5,1.3]\times[-5.4,9.4],\\
+Q_3=[-6.75,23.25]\times[-9.25,7.25].
+\end{gather*}
+It is an orthogonal polygon with $10$ vertices. Its upper boundary consists of horizontal edges at the heights $11.5$, $9.4$, $7.25$, over the intervals $[-24.5,-4.5]$, $[-4.5,1.3]$, $[1.3,23.25]$. Its lower boundary consists of horizontal edges at the heights $-5.4$ and
+$-9.25$, over $[-24.5,-6.75]$ and $[-6.75,23.25]$.
+
+To the hall we attach ten rectangles: the \emph{pockets} $K_1,\dots,K_5$ of Table~\ref{tab:pockets} and the \emph{slots}
+\begin{gather*}
+S_1=[-22.6,-22.5]\times[11.5,13.5],\qquad S_2=[-22.5,-22.4]\times[-7.4,-5.4],\\
+S_3=[-2.2,-1.6]\times[9.4,11.4],\\
+S_4=[21.5,21.6]\times[7.25,9.25],\qquad S_5=[21.4,21.5]\times[-11.25,-9.25].
+\end{gather*}
+The polygon $P$ is the union of the hall and these ten rectangles.
+
+\begin{table}[t]
+\caption{The pockets. The pocket $K_i$ is the rectangle with $l\le x\le r$ between the heights $h$ and $b$. The number $a_i$ is the distance of $K_i$ from the line $x=-22.5$ if $i\le3$ and from the line $x=21.5$ if $i\ge4$. The symbol $\approx$ marks rounded values.}\label{tab:pockets}
+\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}clllllll@{}}
+\hline
+\rule{0pt}{16pt} & $l$ & $r$ & mouth $h$ & back wall $b$ & $k_i=\dfrac{r-l}{|b-h|}$ & $a_i$ \\[6pt]
+\hline
+$K_1$ & $-\frac{6097721}{280400}\approx-21.747$ & $-10.4$ & $11.5$ & $\frac{3130918}{133925}\approx23.378$ & $\frac{5357}{5608}\approx0.9552$ & $\frac{211279}{280400}\approx0.7535$\\
+$K_2$ & $-\frac{37409}{8564}\approx-4.368$ & $-2.8$ & $9.4$ & $\frac{58348}{5731}\approx10.181$ & $\frac{17193}{8564}\approx2.0076$ & $\frac{155281}{8564}\approx18.1318$\\
+$K_3$ & $-\frac{84577}{6484}\approx-13.044$ & $-8.6$ & $-5.4$ & $-\frac{124508}{17721}\approx-7.026$ & $\frac{17721}{6484}\approx2.7330$ & $\frac{61313}{6484}\approx9.4560$\\
+$K_4$ & $1.75$ & $\frac{1195}{88}\approx13.580$ & $7.25$ & $\frac{391}{30}\approx13.033$ & $\frac{45}{22}\approx2.0455$ & $\frac{697}{88}\approx7.9205$\\
+$K_5$ & $8$ & $\frac{118}{11}\approx10.727$ & $-9.25$ & $-10.69$ & $\frac{125}{66}\approx1.8939$ & $\frac{237}{22}\approx10.7727$\\
+\hline
+\end{tabular}
+\end{table}
+
+Each of the ten rectangles meets the hall in one side, which we call its \emph{mouth}; the opposite side is its \emph{back wall}. The mouth lies in the interior of a horizontal edge of the hall, and the rest of the rectangle lies beyond this edge. The rectangles $S_1,K_1,K_2,S_3,K_4,S_4$
+lie above the hall and have disjoint projections to the $x$-axis, in this order from left to right. The rectangles $S_2,K_3,K_5,S_5$ lie below the hall, and the same is true of them. So $P$ is an orthogonal polygon, and each of the ten rectangles
+adds four vertices to the ten of the hall. All $50$ vertices are rational. We shall use the following fact.
+
+\begin{equation}\label{eq:mouth}
+\parbox{0.86\textwidth}{If a segment in $P$ begins in one of the ten rectangles and ends outside of it, then it leaves the rectangle through its mouth.}
+\end{equation}
+Indeed, let $K$ be the rectangle, and let $z$ be the last point of the segment that lies in $K$. If $z$ is not on the mouth, then $P$ coincides with $K$ near $z$, and the next points of the segment are in $K$ as well.
+
+%=====================================================================
+\section{Two guards and one pocket}\label{sec:pocket}
+
+Let $K$ be one of the pockets, with $l,r,h,b$ as in Table~\ref{tab:pockets}, and put $H=|b-h|$ and $k=(r-l)/H$. Let $g=(x,y)$ be a point of $P$ with $x<l$ or $x>r$. Let $v$ be the distance of $g$ from the line through the mouth, counted positive on the side of the hall, that is, $v=h-y$ if $K$ is above the hall and
+$v=y-h$ if $K$ is below it. If $v>0$, we define
+\[
+\rho_K(g)=\frac{l-x}v\ \text{ if }x<l,\qquad \rho_K(g)=\frac{x-r}v\ \text{ if }x>r.
+\]
+If $v\le0$, we put $\rho_K(g)=\infty$. In the first case, we say that $g$ is on the left of $K$, in the second case, on the right. See Figure~\ref{fig:local}, left.
+
+\input{figs/fig_local}
+
+\begin{lemma}\label{lem:pocket}
+\textup{(a)} If a guard $g$ on the left of $K$ sees a point $(u,b)$ of the back wall, then $u\ge l+\rho_K(g)H$. If a guard $g'$ on the right of $K$ sees it, then $u\le r-\rho_K(g')H$.
+
+\textup{(b)} Suppose that a finite set of guards sees the whole back wall of $K$ and that each of them is on the left or on the right of $K$. Then it contains a guard $g$ on the left and a guard $g'$ on the right with $\rho_K(g)+\rho_K(g')\le k$.
+
+\textup{(c)} Let $g$ be on the left and $g'$ on the right of $K$, with $\rho_K(g)+\rho_K(g')\le k$. If both of them see the whole mouth of $K$, then every point of $K$ is seen by $g$ or by $g'$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $g=(x,y)$ with $x<l$. By \eqref{eq:mouth}, the segment from $(u,b)$ to $g$ passes through a point $(\xi,h)$ with $l\le\xi\le r$. Since $x\neq\xi$, the segment continues beyond this point, and so $v>0$. By similar triangles,
+\[
+\frac{u-\xi}H=\frac{\xi-x}v\ge\frac{l-x}v=\rho_K(g),
+\]
+and hence $u\ge\xi+\rho_K(g)H\ge l+\rho_K(g)H$. The other half follows by reflection.
+
+(b) Let $u_1$ be the minimum of $l+\rho_K(g)H$ over the guards $g$ on the left, and let $u_2$ be the maximum of $r-\rho_K(g')H$ over the guards $g'$ on the right (with $\min\emptyset=\infty$ and $\max\emptyset=-\infty$). Since $\rho_K$ is positive, (a) shows that the corner $(r,b)$ is not seen from the right. So it is seen from the left, and $u_1\le r$. In the same way, $u_2\ge l$.
+If we had $u_2<u_1$, then the point $(\frac{u_1+u_2}2,b)$ would be on the back wall, and by (a) nobody would see it. So $u_1\le u_2$. For the guards $g,g'$ that attain the minimum and the maximum, this means $(\rho_K(g)+\rho_K(g'))H\le r-l=kH$.
+
+(c) Let $(u,w)$ be a point of $K$ and $d=|w-h|$ its distance from the mouth line, $0\le d\le H$. If the segment from $g$ to $(u,w)$ passes through a point of the mouth, then $g$ sees $(u,w)$, because $K$ is convex. This is the case if $u\ge l+\rho_K(g)d$. Indeed, let $g=(x,y)$. Since $\rho_K(g)$ is finite, we have $v>0$, and the segment meets the mouth line at an
+abscissa $\xi\le u\le r$ with $\xi+d(\xi-x)/v=u$. The left side of this equation increases with $\xi$ and is equal to $l+\rho_K(g)d$ for $\xi=l$; hence $\xi\ge l$. In the same way, the segment from $g'$ passes through the mouth if $u\le r-\rho_K(g')d$. If both fail, then $r-\rho_K(g')d<l+\rho_K(g)d$, and so $r-l<(\rho_K(g)+\rho_K(g'))d\le kH=r-l$, a contradiction.
+\end{proof}
+
+%=====================================================================
+\section{The guards see everything}\label{sec:cover}
+
+\begin{table}[t]
+\caption{The values $\rho=\rho_{K_i}$ for $L,M,R$. The last column contains the sums for the rational guards of Theorem~\ref{thm:main}(c), rounded up.}\label{tab:rho}
+\renewcommand{\arraystretch}{1.45}\small
+\begin{tabular}{@{}cllll@{}}
+\hline
+ & guard on the left & guard on the right & sum & rational guards\\
+\hline
+$K_1$ & $\rho(L)=\frac{1593}{28040}+\frac{59}{17525}\sq$ & $\rho(M)=\frac{3149}{3505}-\frac{59}{17525}\sq$ & $k_1$ & $0.949<k_1$\\
+$K_2$ & $\rho(L)=\frac{13965}{8564}+\frac{245}{2141}\sq$ & $\rho(M)=\frac{807}{2141}-\frac{245}{2141}\sq$ & $k_2$ & $1.997<k_2$\\
+$K_3$ & $\rho(L)=\frac{274295}{71324}-\frac{16135}{17831}\sq$ & $\rho(M)=-\frac{19841}{17831}+\frac{16135}{17831}\sq$ & $k_3$ & $2.711<k_3$\\
+$K_4$ & $\rho(M)=\frac5{44}+\frac{17}{66}\sq$ & $\rho(R)=\frac{85}{44}-\frac{17}{66}\sq$ & $k_4$ & $2.031<k_4$\\
+$K_5$ & $\rho(M)=\frac{65}{66}-\frac1{22}\sq$ & $\rho(R)=\frac{10}{11}+\frac1{22}\sq$ & $k_5$ & $1.883<k_5$\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:cover}
+The points $L,M,R$ form a guard set of $P$, and so do the four points of Theorem~\ref{thm:main}\textup{(c)}.
+\end{proposition}
+
+\begin{proof}
+To treat both sets together, let $\gL$ be the first guard, $\gR$ the last one, $\gM$ the guard $M$ or $(-2,2)$, and $\gM'$ the guard $M$ or $(-1.8,2)$. Rounded, $L=(-22.5,-0.211)$, $M=(-1.899,1.958)$, and $R=(21.5,1.408)$. We use that a point of a convex subset of $P$ sees the whole subset.
+
+\step{The hall.} The guard $\gL$ is in $Q_1$ and in $Q_2$, the guards $\gM$ and $\gM'$ are in $Q_2$ and in $Q_3$, and $\gR$ is in $Q_3$. So $\gL$ and $\gM$ see the hall.
+
+\step{The slots.} The rectangles $[-22.6,-22.5]\times[-5.4,13.5]$ and $[-22.5,-22.4]\times[-7.4,11.5]$ lie in $P$ and contain $S_1$ and $S_2$, respectively, and $\gL$ lies in both. In the same way, $\gM$ lies in $[-2.2,-1.6]\times[-9.25,11.4]\supset S_3$, and $\gR$ lies in
+$[21.5,21.6]\times[-9.25,9.25]\supset S_4$ and in $[21.4,21.5]\times[-11.25,7.25]\supset S_5$.
+
+\step{The pockets.} We apply Lemma~\ref{lem:pocket}(c) to $\gL,\gM$ for $K_1,K_2,K_3$ and to $\gM',\gR$ for $K_4,K_5$. The mouths of $K_1$, $K_2$, $K_3$ lie in $Q_1$, $Q_2$, $Q_2$, respectively, and those of $K_4$ and $K_5$ in $Q_3$. So the guards see them, except that we still have to look at $\gM$ and $K_1$. Let
+$z=(\xi,11.5)$ with $\xi\le-10.4$ be a point of the mouth of $K_1$. As the abscissa of $\gM$ is between $-2$ and $-1.89$ and its height between $1.95$ and $2$, the segment from $\gM$ to $z$ crosses the line $x=-4.5$ at a height less than
+\[
+2+\frac{4.5-1.89}{10.4-2}\cdot(11.5-1.95)<5.
+\]
+Up to this point it lies in $Q_2$, and from there on in $Q_1$.
+
+It remains to see that the sums in Lemma~\ref{lem:pocket}(c) are at most $k_i$. For $L,M,R$, Table~\ref{tab:rho} shows that they are equal to $k_i$. For instance,
+\[
+\rho_{K_1}(M)=\frac{\frac{17}4-\frac{11}4\sq+10.4}{11.5+\frac{19}4-3\sq}=\frac{58.6-11\sq}{65-12\sq}=\frac{(58.6-11\sq)(65+12\sq)}{3505}=\frac{3149-11.8\sq}{3505},
+\]
+and the other entries are computed in the same way. The rational guards satisfy strict inequalities, as the last column shows. For instance, the sum for $K_1$ is $\frac{a_1}{11.7}+\frac{8.4}{9.5}<0.949$.
+\end{proof}
+
+%=====================================================================
+\section{Where three guards must stand}\label{sec:slots}
+
+The \emph{end corners} of a slot are the two vertices of $P$ on its back wall.
+
+\begin{lemma}\label{lem:slot}
+Let $w$ be the left end corner of a slot $S_i$, and let $g$ be a guard that sees $w$. Then $g$ is not to the left of the vertical line through $w$, and its distance from this line is at most $2$ if $i\ne3$, and at most $12$ if $i=3$. The same holds for right end corners, with ``right'' instead of ``left''.
+\end{lemma}
+
+\begin{proof}
+All points of $P$ have heights between $-11.25$ and $23.4$. So any two of them differ by less than $40$ in height. A slot has height $2$, and its width is $0.1$ if $i\neq3$ and $0.6$ if $i=3$. If $g$ lies in the slot, there is nothing to show. If not, then by \eqref{eq:mouth} the segment from $w$ to $g$ passes through the mouth. On the way from $w$ to
+the mouth, it goes to the right by at least $0$ and at most the width of the slot, while the height changes by $2$. Altogether the height changes by less than $40$, so the segment goes to the right by less than $20$ times the width.
+\end{proof}
+
+We apply the lemma to six end corners. Each time we get an interval that contains the abscissa of every guard that sees the corner:
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+$w_1=(-22.5,13.5)$: & $[-24.5,-22.5]$ & $w_3=(-2.2,11.4)$: & $[-2.2,9.8]$ & $w_4=(21.5,9.25)$: & $[21.5,23.5]$\\
+$w_2=(-22.5,-7.4)$: & $[-22.5,-20.5]$ & $w_3'=(-1.6,11.4)$: & $[-13.6,-1.6]$ & $w_5=(21.5,-11.25)$: & $[19.5,21.5]$
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:places}
+Every guard set of $P$ has at least three guards. A guard set with exactly three guards consists of a guard $\gL=(-22.5,s)$, a guard $\gM=(x,y)$ with $-2.2\le x\le-1.6$, and a guard $\gR=(21.5,e)$ with $-11.25\le e\le9.25$.
+\end{proposition}
+
+\begin{proof}
+The intervals of $w_1,w_3,w_4$ are disjoint. So these corners are seen by three different guards. If there are no others, call them $\gL,\gM,\gR$. The interval of $w_2$ is disjoint from those of $w_3$ and $w_4$, so $\gL$ sees $w_2$ and has abscissa $-22.5$. In the same way, $\gR$ sees $w_5$ and has
+abscissa $21.5$, and the points of $P$ with this abscissa have heights between $-11.25$ and $9.25$. The interval of $w_3'$ contains neither $-22.5$ nor $21.5$. So $\gM$ sees both $w_3$ and $w_3'$.
+\end{proof}
+
+This proves Theorem~\ref{thm:main}(a), and Proposition~\ref{prop:cover} proves (c).
+
+%=====================================================================
+\section{Five inequalities}\label{sec:five}
+
+From now on, let $\gL,\gM,\gR$ be a guard set of $P$ as in Proposition~\ref{prop:places}. The guard $\gL$ is on the left of all pockets, $\gR$ is on the right of all pockets, and $\gM$ is on the right of $K_1,K_2,K_3$ and on the left of $K_4$ and $K_5$.
+
+\begin{proposition}\label{prop:five}
+We have $-1.95<s<0.37$, $-5.4<y<2.92$, $-9.25<e<3.38$, and
+\begin{align}
+\frac{a_1}{11.5-s}+\frac{x+10.4}{11.5-y}&\le k_1, \label{eq:1}\\
+\frac{a_2}{9.4-s}+\frac{x+2.8}{9.4-y}&\le k_2, \label{eq:2}\\
+\frac{a_3}{s+5.4}+\frac{x+8.6}{y+5.4}&\le k_3, \label{eq:3}\\
+\frac{1.75-x}{7.25-y}+\frac{a_4}{7.25-e}&\le k_4, \label{eq:4}\\
+\frac{8-x}{y+9.25}+\frac{a_5}{e+9.25}&\le k_5. \label{eq:5}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Write $\rho_i=\rho_{K_i}$. For $K_1,K_2,K_3$, only $\gL$ is on the left. By Lemma~\ref{lem:pocket}(b), $\rho_i(\gL)+\rho_i(\gM)\le k_i$ or $\rho_i(\gL)+\rho_i(\gR)\le k_i$ for $i=1,2,3$. For $K_4$ and $K_5$, only $\gR$ is on the right, and so $\rho_i(\gM)+\rho_i(\gR)\le k_i$ or
+$\rho_i(\gL)+\rho_i(\gR)\le k_i$. We show that the first alternative holds each time. This means that \eqref{eq:1} to \eqref{eq:5} hold and that all denominators in them are positive.
+
+\step{$K_1$.} We have $\rho_1(\gR)\ge31.9/(11.5+11.25)>1.4>k_1$. So \eqref{eq:1} holds. Since $x+10.4\ge8.2$, it implies $11.5-y>8.2/k_1>8.58$, and so $y<2.92$.
+
+\step{Bounds for $s$ and $e$.} In any case, $\rho_2(\gL)<k_2$, $\rho_3(\gL)<k_3$, and $\rho_4(\gR)<k_4$. So $9.4-s>a_2/k_2>9.03$, $s+5.4>a_3/k_3>3.45$, and $7.25-e>a_4/k_4>3.87$.
+
+\step{$K_4$ and $K_5$.} We have $\rho_4(\gL)=24.25/(7.25-s)>24.25/9.2>2.6>k_4$ and $\rho_5(\gL)=30.5/(s+9.25)>30.5/9.62>3>k_5$. So \eqref{eq:4} and \eqref{eq:5} hold, and the latter implies $e>-9.25$.
+
+\step{$K_3$.} If $e\le-5.4$, then $\rho_3(\gR)=\infty$, and otherwise $\rho_3(\gR)=30.1/(e+5.4)>30.1/8.78>3.4>k_3$. So \eqref{eq:3} holds, and $y>-5.4$.
+
+\step{$K_2$.} We have $\rho_2(\gM)=(x+2.8)/(9.4-y)\le1.2/6.48<1$ and $\rho_2(\gR)=24.3/(9.4-e)\ge24.3/20.65>1$. So the first alternative follows from the second one, and \eqref{eq:2} holds.
+\end{proof}
+
+%=====================================================================
+\section{There is only one solution}\label{sec:unique}
+
+For fixed $s$, the inequality \eqref{eq:1} says that $(x,y)$ lies on one side of a certain line through $(-10.4,11.5)$, the right end of the mouth of $K_1$, and \eqref{eq:3} says the same for a line through $(-8.6,-5.4)$. Together they put $\gM$ into a wedge. By the following lemma, this wedge lies on one side of one fixed line through~$M$ for all $s$ that are possible by
+Proposition~\ref{prop:five}.
+
+\begin{lemma}\label{lem:wedge}
+Let $h'<t_0<h$, and let $a,a'>0$ and $k,k',c,c'$ be real numbers. For $h'<t<h$ put
+\[
+A(t)=k-\frac a{h-t},\qquad B(t)=k'-\frac{a'}{t-h'}.
+\]
+Let $(x_0,y_0)$ be a point with $h'<y_0<h$ and
+\begin{equation}\label{eq:tight}
+x_0-c=A(t_0)(h-y_0)>0,\qquad x_0-c'=B(t_0)(y_0-h')>0.
+\end{equation}
+Put
+\begin{equation}\label{eq:m}
+p=\frac{a(h-y_0)}{(h-t_0)^2},\qquad p'=\frac{a'(y_0-h')}{(t_0-h')^2},\qquad m=\frac{p\,B(t_0)-p'A(t_0)}{p+p'}.
+\end{equation}
+Then there is a number $C>0$ with the following property. If $A(t)>-m$ and $B(t)>m$, and if $(x,y)$ satisfies
+\begin{equation}\label{eq:wedge}
+x-c\le A(t)(h-y),\qquad x-c'\le B(t)(y-h'),
+\end{equation}
+then
+\begin{equation}\label{eq:square}
+\bigl(A(t)+B(t)\bigr)\bigl((x-x_0)-m(y-y_0)\bigr)\le-\frac{C\,(t-t_0)^2}{(h-t)(t-h')}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $A,B$ for $A(t),B(t)$ and $A_0,B_0$ for $A(t_0),B(t_0)$, and put $X=x-x_0$, $Y=y-y_0$, $\sigma=t-t_0$, $\alpha=h-t_0$, $\beta=t_0-h'$. Then $h-t=\alpha-\sigma$ and $t-h'=\beta+\sigma$ are positive, and
+\[
+A-A_0=-\frac{a\sigma}{\alpha(\alpha-\sigma)},\qquad B-B_0=\frac{a'\sigma}{\beta(\beta+\sigma)}.
+\]
+We subtract the equations \eqref{eq:tight} from the inequalities \eqref{eq:wedge} and get
+\[
+X+AY\le(A-A_0)(h-y_0)=-\frac{p\alpha\sigma}{\alpha-\sigma},\qquad X-BY\le(B-B_0)(y_0-h')=\frac{p'\beta\sigma}{\beta+\sigma}.
+\]
+We multiply the first inequality by $B-m>0$ and the second one by $A+m>0$, and add them. Since $(B-m)A-(A+m)B=-m(A+B)$, the result is
+\begin{equation}\label{eq:sum}
+(A+B)(X-mY)\le\sigma\left[(A+m)\frac{p'\beta}{\beta+\sigma}-(B-m)\frac{p\alpha}{\alpha-\sigma}\right].
+\end{equation}
+Put $q=(A_0+B_0)/(p+p')$; this is positive by \eqref{eq:tight}. By the choice of $m$ we have $A_0+m=pq$ and $B_0-m=p'q$. So
+\[
+A+m=pq-\frac{a\sigma}{\alpha(\alpha-\sigma)},\qquad B-m=p'q+\frac{a'\sigma}{\beta(\beta+\sigma)}.
+\]
+Since $\frac\beta{\beta+\sigma}-\frac\alpha{\alpha-\sigma}=-\frac{(\alpha+\beta)\sigma}{(\alpha-\sigma)(\beta+\sigma)}$, the bracket in \eqref{eq:sum} is equal to
+\[
+-\frac{\sigma}{(\alpha-\sigma)(\beta+\sigma)}\,C\qquad\text{with}\quad C=pp'q(\alpha+\beta)+\frac{a\,p'\beta}\alpha+\frac{a'p\,\alpha}\beta>0.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(b)}]
+By Proposition~\ref{prop:cover}, $L,M,R$ form a guard set. Let $\gL,\gM,\gR$ be any guard set with three guards, as in Section~\ref{sec:five}. We write $L=(-22.5,s_0)$, $M=(x_0,y_0)$, $R=(21.5,e_0)$, and put $X=x-x_0$, $Y=y-y_0$, and
+\begin{gather*}
+A_1=k_1-\frac{a_1}{11.5-s},\qquad A_2=k_2-\frac{a_2}{9.4-s},\qquad A_3=k_3-\frac{a_3}{s+5.4},\\
+A_4=k_4-\frac{a_4}{7.25-e},\qquad A_5=k_5-\frac{a_5}{e+9.25}.
+\end{gather*}
+Then \eqref{eq:1} to \eqref{eq:5} become
+\begin{gather*}
+x+10.4\le A_1(11.5-y),\qquad x+2.8\le A_2(9.4-y),\qquad x+8.6\le A_3(y+5.4),\\
+1.75-x\le A_4(7.25-y),\qquad 8-x\le A_5(y+9.25).
+\end{gather*}
+Their left sides are positive, so $A_1,\dots,A_5$ are positive. By Table~\ref{tab:rho}, all five are equalities for $L,M,R$. So we can apply Lemma~\ref{lem:wedge}, with \eqref{eq:tight} satisfied, to the first and the third inequality with $t=s$, to the second and the third one with $t=s$, and to the last two with $t=e$ and with $-x$ and $-x_0$ in place of $x$ and $x_0$. Table~\ref{tab:m} lists the
+values of \eqref{eq:m}.
+
+\begin{table}[t]
+\caption{The three applications of Lemma~\ref{lem:wedge}. The numbers in the last five columns are rounded.}\label{tab:m}
+\small
+\begin{tabular}{@{}cccccccccc@{}}
+\hline
+pockets & $h$ & $h'$ & $c$ & $c'$ & $A(t_0)$ & $B(t_0)$ & $p$ & $p'$ & $m$\\
+\hline
+$K_1,K_3$ & $11.5$ & $-5.4$ & $-10.4$ & $-8.6$ & $0.8909$ & $0.9107$ & $0.0524$ & $2.5843$ & $-0.8551$\\
+$K_2,K_3$ & $9.4$ & $-5.4$ & $-2.8$ & $-8.6$ & $0.1210$ & $0.9107$ & $1.4607$ & $2.5843$ & $\phantom-0.2515$\\
+$K_4,K_5$ & $7.25$ & $-9.25$ & $-1.75$ & $-8$ & $0.6896$ & $0.8832$ & $1.2282$ & $1.0629$ & $\phantom-0.1536$\\
+\hline
+\end{tabular}
+\end{table}
+
+Let $m_1$ and $m_2$ be the values of $m$ in the first two applications, and let $-m_3$ be the one in the third. Then
+\begin{equation}\label{eq:order}
+-0.856<m_1<-0.855,\qquad -0.154<m_3<-0.153,\qquad 0.251<m_2<0.252.
+\end{equation}
+The conditions $A(t)>-m$ and $B(t)>m$ are satisfied. Indeed, Proposition~\ref{prop:five} gives
+\begin{gather*}
+A_1>k_1-\frac{a_1}{11.13}>0.88>-m_1,\qquad A_3\ge\frac{x+8.6}{y+5.4}>\frac{6.4}{8.32}>0.76>m_2>m_1,\\
+A_5\ge\frac{8-x}{y+9.25}>\frac{9.6}{12.17}>0.78>-m_3,
+\end{gather*}
+and $A_2>0>-m_2$ and $A_4>0>m_3$. So \eqref{eq:square} shows that
+\[
+X-m_1Y\le0,\qquad X-m_2Y\le0,\qquad X-m_3Y\ge0,
+\]
+where equality in one of the first two implies $s=s_0$, and equality in the last one implies $e=e_0$. Hence $(m_3-m_1)Y\le0$ and $(m_2-m_3)Y\ge0$. Since $m_1<m_3<m_2$, this means $Y=0$, and then $X=0$. So we have equality everywhere, and $s=s_0$ and $e=e_0$.
+\end{proof}
+
+%=====================================================================
+\section{Remarks}\label{sec:remarks}
+
+\subsection*{How the polygon was found}
+As in \cite{AAM17}, the guards came first. Suppose that $L,M,R$ are chosen with coordinates in $\QQ(\sq)$, with rational abscissas for $L$ and $R$, and that we want to build a pocket that $L$ and $M$ share, with given rational height $h$ of its mouth and given rational right end $r$. Then $\rho(M)=u+v\sq$ is known, and so is $1/|h-s_0|=u'+v'\sq$, with rational
+$u,v,u',v'$. The condition $\rho(L)+\rho(M)=k$ reads
+\[
+a(u'+v'\sq)+u+v\sq=k,
+\]
+where $a$ is the distance of the pocket from the line of $L$. This determines $a=-v/v'$ and $k=u+au'$, and thereby the pocket. So the five pockets are determined by the guards and by one corner of each mouth. These data have to be chosen so that the pockets exist, do not overlap, and keep the undesired guards out, and so that
+$m_1<m_3<m_2$. We found them by a computer search.
+
+\subsection*{The curves}
+As $s$ varies, the lines that bound \eqref{eq:1} and \eqref{eq:3} turn about the points $(-10.4,11.5)$ and $(-8.6,-5.4)$, and their slopes are fractional linear functions of $s$, hence of each other. By a theorem of Steiner, their intersection moves along a conic through these two points. This is the curve $\gamma_{13}$ in Figure~\ref{fig:local}; the curves $\gamma_{23}$ and $\gamma_{45}$ arise
+in the same way. Since the coefficients of the three conics are rational, they also have the conjugate point $(\frac{17}4+\frac{11}4\sq,-\frac{19}4-3\sq)$ in common, which lies outside~$P$.
+
+\subsection*{Open questions}
+Is there an orthogonal polygon with rational vertices whose optimal guard sets have two guards and are all irrational? For polygons with slanted edges, the answer is yes \cite{MM26}. We do not know whether $50$ is the smallest number of vertices of an orthogonal polygon with rational vertices in which three guards are enough, but not three rational ones.
+
+\subsection*{Checks by computer}
+The proof does not depend on a computer. Independently of it, one program checks the numbers and inequalities of this paper in exact arithmetic. A second one uses only the list of the $50$ vertices: it cuts $P$ along the lines of sight of $L$, $M$, and $R$ into $112$ triangles and trapezoids and finds for each of them a guard that sees
+all its corners and therefore all of it. The programs are at \repo.
+
+%=====================================================================
+\section{Formal verification}\label{sec:lean}
+
+Parts (a) and (b) of Theorem~\ref{thm:main} have been proved in Lean~4 \cite{Lean4} with the library Mathlib \cite{Mathlib}, in the following form. \emph{The closed polygonal line through the $50$ listed points is simple, its edges are horizontal or vertical, and it has a true corner at each of the $50$ points. Let $P$ consist of
+this line and of all points that lie in a bounded component of its complement. A finite set $G\subset\RR^2$ with at most three elements is a guard set of $P$ if and only if $G=\{L,M,R\}$, and every guard set of $P$ has at least three elements.} That $L$, $M$, $R$ are not rational is also proved. Part (c) is not included. Nothing in the formal proof is left open, and its
+only axioms are the three standard ones of Lean, \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+What remains to be judged by a reader is whether the formal statement says the same as the theorem. For this, it is enough to read two short files and the statements of the theorems at the end of \texttt{AGP50/Main.lean}, which are also printed in \texttt{axioms.txt}. The file \texttt{AGP50/Spec.lean} contains the definitions of polygon, region, visibility, and guard set. They were not written for this paper: they are copied word for word from the formalization of
+Barish \cite{Barish26}, under its license (Apache License~2.0). The file \texttt{AGP50/Defs.lean} contains the list of the $50$ vertices, the points $L,M,R$, and the definition of a true corner. All these definitions and statements are also collected in one file, \texttt{Challenge.lean}. The files are in the folder \texttt{lean} at \repo.
+
+Lean verifies parts (a) and (b), but not every sentence of this paper. The formal proof uses the same five inequalities, and it derives them in the same way as Sections~\ref{sec:pocket}, \ref{sec:slots}, and~\ref{sec:five}. Instead of Lemma~\ref{lem:wedge}, it uses the three instances of \eqref{eq:square} that are needed, with explicit numbers. And instead of the argument in
+Section~\ref{sec:cover}, it checks a list of triangles and trapezoids, like the second program.
+
+%=====================================================================
+\section*{Use of artificial intelligence}
+The author started and directed this work. Claude, a language model by Anthropic, was used throughout: in the search for the polygon and the proof, for the programs and the formal proof, and in writing the text. Parts (a) and (b) of the theorem have been verified in Lean
+(Section~\ref{sec:lean}), so their correctness does not rest on the judgment of a person or of a language model; what remains to be judged is whether the formal statement says what it should. The author takes responsibility for the content.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

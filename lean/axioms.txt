@@ -1,0 +1,42 @@
+core : ∀ (s x y e : ℝ),
+  -11 / 5 ≤ x →
+    x ≤ -8 / 5 →
+      -27 / 5 < s →
+        s ≤ 2 / 5 →
+          -27 / 5 < y →
+            y ≤ 3 →
+              -37 / 4 < e →
+                e < 29 / 4 →
+                  211279 / 280400 / (23 / 2 - s) + (x + 52 / 5) / (23 / 2 - y) ≤ 5357 / 5608 →
+                    61313 / 6484 / (s + 27 / 5) + (x + 43 / 5) / (y + 27 / 5) ≤ 17721 / 6484 →
+                      155281 / 8564 / (47 / 5 - s) + (x + 14 / 5) / (47 / 5 - y) ≤ 17193 / 8564 →
+                        (7 / 4 - x) / (29 / 4 - y) + 697 / 88 / (29 / 4 - e) ≤ 45 / 22 →
+                          (8 - x) / (y + 37 / 4) + 237 / 22 / (e + 37 / 4) ≤ 125 / 66 →
+                            s = -2 + 4 / 5 * √5 ∧
+                              x = 17 / 4 - 11 / 4 * √5 ∧ y = -19 / 4 + 3 * √5 ∧ e = 11 / 4 - 3 / 5 * √5
+core_values_irrational : Irrational (-2 + 4 / 5 * √5) ∧
+  Irrational (17 / 4 - 11 / 4 * √5) ∧ Irrational (-19 / 4 + 3 * √5) ∧ Irrational (11 / 4 - 3 / 5 * √5)
+filled_eq : P.filled = Region
+P_polygon : P.Simple ∧ P.Orthogonal ∧ P.n = 50 ∧ TrueCorners P ∧ ∀ v ∈ P.vertices, ArtGallery.IsRationalPoint v
+P_covered : P.IsGuardSet ↑{guardL, guardM, guardR}
+P_not_two : ∀ (G : Finset ArtGallery.Point), P.IsGuardSet ↑G → 3 ≤ G.card
+P_unique : ∀ (G : Finset ArtGallery.Point), P.IsGuardSet ↑G ∧ G.card ≤ 3 ↔ G = {guardL, guardM, guardR}
+P_no_rational : ∀ (G : Finset ArtGallery.Point), P.IsGuardSet ↑G → G.card ≤ 3 → ∀ g ∈ G, ¬ArtGallery.IsRationalPoint g
+exists_rectilinear_polygon_with_irrational_guards : ∃ Q,
+  Q.Simple ∧
+    Q.Orthogonal ∧
+      Q.n = 50 ∧
+        TrueCorners Q ∧
+          (∀ v ∈ Q.vertices, ArtGallery.IsRationalPoint v) ∧
+            (∃! G, G.card = 3 ∧ Q.IsGuardSet ↑G) ∧
+              (∀ k < 3, ¬Q.HasGuardSetOfCard k) ∧
+                ¬∃ G, G.card = 3 ∧ Q.IsGuardSet ↑G ∧ ∀ g ∈ G, ArtGallery.IsRationalPoint g
+'AGP50.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.core_values_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.filled_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.P_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.P_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.P_not_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.P_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.P_no_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AGP50.exists_rectilinear_polygon_with_irrational_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
